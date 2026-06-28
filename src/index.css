@@ -1,0 +1,285 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Layer ──────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Heritage Haveli Dark — Deep Gold Edition */
+    --haveli-night:   #0D0905;
+    --haveli-stone:   #181208;
+    --haveli-teak:    #241A0F;
+    --haveli-plaster: #352518;
+    --haveli-raw:     #4A3420;
+    --lantern:        #F0D060;
+    --parchment:      #D4B87A;
+    --parchment-dim:  #A08858;
+    --marigold:       #E8951A;
+    --marigold-bright:#F4A830;
+    --brass:          #B08840;
+    --brass-bright:   #D4AC58;
+
+    /* Noise texture as inline SVG — grain on dark surfaces */
+    --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--haveli-stone);
+    color: var(--parchment);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--lantern);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+
+  input, textarea, select { font-family: inherit; }
+
+  /* ── Focus ring ──────────────────────────────────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ── Selection ───────────────────────────────────────────────────────────── */
+  ::selection {
+    background-color: rgba(212, 148, 58, 0.25);
+    color: var(--lantern);
+  }
+
+  /* ── Scrollbar ───────────────────────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track  { background: var(--haveli-night); }
+  ::-webkit-scrollbar-thumb  { background: var(--haveli-raw); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--brass); }
+}
+
+/* ─── Component Layer ─────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Section rhythm */
+  .section-padding { @apply py-24 md:py-32 lg:py-40; }
+
+  /* Container */
+  .content-container { @apply max-w-lg mx-auto px-4 sm:px-6 lg:px-8; }
+
+  /* Eyebrow label */
+  .section-label {
+    @apply font-sans text-label font-medium tracking-[0.15em] uppercase;
+    color: var(--marigold);
+  }
+
+  /* ── Dark card — teak surface ─────────────────────────────────────────────── */
+  .card-haveli {
+    background-color: var(--haveli-teak);
+    border: 1px solid rgba(74,52,32,0.9);
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(13,9,5,0.6);
+    transition: border-color 300ms cubic-bezier(0.34,1.2,0.64,1),
+                box-shadow   300ms cubic-bezier(0.34,1.2,0.64,1),
+                transform    300ms cubic-bezier(0.34,1.2,0.64,1);
+  }
+  .card-haveli:hover {
+    border-color: var(--brass);
+    box-shadow: 0 6px 24px rgba(13,9,5,0.7), 0 0 24px rgba(176,136,64,0.18);
+    transform: translateY(-2px);
+  }
+
+  /* ── Primary CTA button ────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply font-sans text-sm font-medium tracking-[0.04em];
+    @apply px-8 py-3.5;
+    background-color: var(--marigold);
+    color: var(--haveli-night);
+    border-radius: 4px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(232,149,26,0.35);
+    transition: background-color 200ms ease-out,
+                transform        200ms ease-out,
+                box-shadow       200ms ease-out;
+  }
+  .btn-primary:hover {
+    background-color: var(--marigold-bright);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(232,149,26,0.5);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(232,149,26,0.25);
+  }
+
+  /* ── Ghost CTA button ──────────────────────────────────────────────────────── */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2;
+    @apply font-sans text-sm font-medium;
+    @apply px-8 py-3.5;
+    background-color: transparent;
+    color: var(--parchment);
+    border: 1px solid var(--brass);
+    border-radius: 4px;
+    transition: background-color 200ms ease-out,
+                border-color     200ms ease-out,
+                color            200ms ease-out;
+  }
+  .btn-ghost:hover {
+    background-color: rgba(160,120,64,0.15);
+    border-color: var(--brass-bright);
+    color: var(--lantern);
+  }
+
+  /* ── Ornamental diamond divider ─────────────────────────────────────────────── */
+  .divider-ornament {
+    @apply flex items-center justify-center gap-4 my-0;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    @apply block h-px w-16;
+    background-color: rgba(74,56,40,0.7);
+  }
+
+  /* ── Noise texture overlay on dark sections ─────────────────────────────────── */
+  .texture-noise {
+    position: relative;
+  }
+  .texture-noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--noise);
+    background-repeat: repeat;
+    background-size: 256px 256px;
+    pointer-events: none;
+    opacity: 0.6;
+    z-index: 0;
+  }
+  .texture-noise > * { position: relative; z-index: 1; }
+
+  /* ── Image warm tint ──────────────────────────────────────────────────────────── */
+  .img-warm-tint {
+    position: relative;
+  }
+  .img-warm-tint::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(212,148,58,0.06);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  /* ── Brass left border (testimonials) ──────────────────────────────────────── */
+  .border-brass-left {
+    border-left: 3px solid var(--brass);
+    padding-left: 1.25rem;
+  }
+
+  /* ── Form input dark ─────────────────────────────────────────────────────────── */
+  .input-haveli {
+    @apply w-full px-4 py-3 font-sans text-base;
+    background-color: var(--haveli-teak);
+    border: 1px solid rgba(74,52,32,0.9);
+    border-radius: 4px;
+    color: var(--parchment);
+    transition: border-color 250ms ease-out, box-shadow 250ms ease-out;
+  }
+  .input-haveli::placeholder { color: rgba(160,136,88,0.5); }
+  .input-haveli:focus {
+    outline: none;
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px rgba(176,136,64,0.25);
+  }
+  .input-haveli:focus-visible {
+    outline: none;
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px rgba(176,136,64,0.25);
+  }
+}
+
+/* ─── Utility Layer ───────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Haveli Night (deepest bg — used for story + contact) */
+  .bg-haveli-night   { background-color: var(--haveli-night); }
+  .bg-haveli-stone   { background-color: var(--haveli-stone); }
+  .bg-haveli-teak    { background-color: var(--haveli-teak); }
+  .bg-haveli-plaster { background-color: var(--haveli-plaster); }
+
+  /* Lantern type utility */
+  .text-lantern   { color: var(--lantern); }
+  .text-parchment { color: var(--parchment); }
+  .text-parchment-dim { color: var(--parchment-dim); }
+  .text-marigold  { color: var(--marigold); }
+  .text-brass     { color: var(--brass); }
+
+  /* Heritage text gradient (lantern gold shimmer on display text) */
+  .text-heritage {
+    background: linear-gradient(135deg, var(--lantern) 0%, var(--brass-bright) 60%, var(--lantern) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+  }
+
+  /* Flame scroll indicator animation */
+  .flame-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent 0%, var(--brass) 40%, transparent 100%);
+    animation: flame-scroll 2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  }
+
+  /* Section feather transition */
+  .section-feather-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 32px;
+    pointer-events: none;
+  }
+}
